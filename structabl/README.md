@@ -13,15 +13,15 @@ Add the plugin, keep the Structabl Mac app signed in, and ask Claude in Cowork o
 
 ## Requirements
 
-- A Mac with [Structabl](https://structabl.com) installed and signed in, with an active subscription or trial.
+- A Mac with [Structabl](https://structabl.com) installed in the Applications folder (from the App Store) and signed in, with an active subscription or trial.
 - Cowork on that Mac, or Claude Code. Claude chat does not run a plugin's local connector.
 
 ## What the plugin runs
 
 - **Skills** (`skills/`): plain-text workflow instructions. They run no code.
-- **Local connector** (`server/Structabl.mcpb`): the `structabl-mcp` bridge, a small macOS command-line program signed and notarized by Structabl. Claude starts it on your Mac when the plugin loads. Its full source is published next to this plugin in the repository (`bridge/main.swift`).
-  - It answers the MCP handshake itself and forwards every other request, unchanged, to the Structabl app over a Unix socket in the app's own container (`~/Library/Group Containers/JPP9728NL8.structabl.mcp/mcp.sock`).
-  - When the app is not running, it starts it in the background (`open -g -b structabl.erp.mac`).
+- **Local connector**: the `structabl-mcp` bridge, a small helper program that ships inside the Structabl app (`/Applications/Structabl.app/Contents/Helpers/structabl-mcp`), sandboxed and signed with the app. The plugin itself contains no programs. Claude starts the helper on your Mac when the plugin loads; it updates with the app. Its full source is published next to this plugin in the repository (`bridge/main.swift`).
+  - It answers the MCP handshake itself and forwards every other request, unchanged, to the Structabl app over a Unix socket in the app's shared container (`~/Library/Group Containers/JPP9728NL8.structabl.mcp/mcp.sock`).
+  - When the app is not running, it starts it in the background.
   - It writes diagnostics to standard error only.
 
 ## Data

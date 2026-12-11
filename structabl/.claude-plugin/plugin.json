@@ -1,7 +1,7 @@
 {
   "name": "structabl",
   "displayName": "Structabl",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Work with your Structabl parts, assemblies, inventory, purchasing, projects and production from Claude, with guided workflows for BOM import, reordering, receiving, picking and reservations. Requires the Structabl Mac app to be installed and signed in.",
   "author": {
     "name": "Structabl",
@@ -15,5 +15,9 @@
   "network": {
     "hosts": []
   },
-  "mcpServers": "./server/Structabl.mcpb"
+  "mcpServers": {
+    "connector": {
+      "command": "/Applications/Structabl.app/Contents/Helpers/structabl-mcp"
+    }
+  }
 }

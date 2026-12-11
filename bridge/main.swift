@@ -2,13 +2,15 @@
 //  main.swift
 //  structabl-mcp
 //
-//  stdio MCP bridge for Claude Desktop. Claude launches this executable and speaks MCP
+//  stdio MCP bridge for Claude. It ships inside Structabl.app (Contents/Helpers, sandboxed with the app group)
+//  and the Claude plugin starts it from there. Claude launches this executable and speaks MCP
 //  (newline-delimited JSON-RPC) over stdin/stdout. The bridge holds no Structabl logic:
 //  it answers the protocol handshake itself (incl. the server instructions) and forwards `tools/*`, `resources/*` (ui:// pages) and `prompts/*`
 //  to the running Structabl macOS app over a Unix socket in the app-group container.
 //  stdout is reserved for protocol messages — all diagnostics go to stderr.
 //
 
+import AppKit
 import Foundation
 
 // MARK: Configuration
@@ -16,11 +18,14 @@ import Foundation
 /// Must match `MCPBridgeConstants.appGroupIdentifier` in the app (Features/MCP/macOS).
 let appGroupIdentifier = "JPP9728NL8.structabl.mcp"
 let appBundleIdentifier = "structabl.erp.mac"
-/// The bridge is not sandboxed, so the real home directory is the user's.
-let socketPath = NSHomeDirectory() + "/Library/Group Containers/\(appGroupIdentifier)/mcp.sock"
+/// The shared app-group container. The bridge is sandboxed, so NSHomeDirectory() would point into its own
+/// container; the group container API returns the real path, sandboxed or not.
+let socketPath = (FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier)
+    ?? URL(fileURLWithPath: NSHomeDirectory() + "/Library/Group Containers/\(appGroupIdentifier)"))
+    .appendingPathComponent("mcp.sock").path
 
 let serverName = "structabl"
-let serverVersion = "0.7.0"
+let serverVersion = "0.8.0"
 
 /// Sent once at connection: global rules and glossary only (≤ 2,000 chars, see the structabl-mcp-design skill).
 /// Step-by-step workflows are MCP prompts in the app (`MCPPromptRegistry`); keep this text in sync with the tools.
@@ -99,20 +104,29 @@ func connectToSocket() -> Int32? {
     return fd
 } // end func
 
+/// The Structabl app this bridge ships in (…/Structabl.app/Contents/Helpers/structabl-mcp), else the installed app
+func hostAppURL() -> URL? {
+    let executable = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath()
+    let bundle = executable.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    if bundle.pathExtension == "app" { return bundle }
+    return NSWorkspace.shared.urlForApplication(withBundleIdentifier: appBundleIdentifier)
+} // end func
+
 /// Connects to the app; when it is not running, launches it in the background and retries until it listens
 func connectToApp() -> Int32? {
     if let fd = connectToSocket() { return fd }
 
-    log("app not reachable, launching \(appBundleIdentifier)")
-    let launcher = Process()
-    launcher.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-    launcher.arguments = ["-g", "-b", appBundleIdentifier]
-    do {
-        try launcher.run()
-    } catch {
-        log("failed to launch app: \(error.localizedDescription)")
+    guard let appURL = hostAppURL() else {
+        log("Structabl app not found (\(appBundleIdentifier)); install it in /Applications")
         return nil
-    } // end do catch
+    } // end guard
+    log("app not reachable, launching \(appURL.path)")
+    // NSWorkspace works from the sandbox (running /usr/bin/open does not); launch in the background
+    let configuration = NSWorkspace.OpenConfiguration()
+    configuration.activates = false
+    NSWorkspace.shared.openApplication(at: appURL, configuration: configuration) { _, error in
+        if let error { log("failed to launch app: \(error.localizedDescription)") }
+    } // end openApplication
 
     let deadline = Date().addingTimeInterval(appLaunchTimeout)
     while Date() < deadline {
