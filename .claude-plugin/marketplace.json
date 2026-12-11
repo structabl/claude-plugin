@@ -1,0 +1,8 @@
+{
+  "name": "structabl",
+  "description": "Structabl ERP plugin for Claude (Cowork and Claude Code).",
+  "owner": { "name": "Structabl", "url": "https://structabl.com" },
+  "plugins": [
+    { "name": "structabl", "source": "./structabl", "description": "Work with your Structabl ERP data from Claude." }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "structabl",
+  "displayName": "Structabl",
+  "version": "0.7.0",
+  "description": "Work with your Structabl parts, assemblies, inventory, purchasing, projects and production from Claude, with guided workflows for BOM import, reordering, receiving, picking and reservations. Requires the Structabl Mac app to be installed and signed in.",
+  "author": {
+    "name": "Structabl",
+    "url": "https://structabl.com"
+  },
+  "homepage": "https://structabl.com",
+  "repository": "https://github.com/structabl/claude-plugin",
+  "icon": "./icon.png",
+  "privacyPolicyUrl": "https://structabl.com/privacy-policy/",
+  "termsOfServiceUrl": "https://structabl.com/terms-of-use/",
+  "network": {
+    "hosts": []
+  },
+  "mcpServers": "./server/Structabl.mcpb"
+}
