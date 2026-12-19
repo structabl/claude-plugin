@@ -5,7 +5,7 @@ description: "Pick stock for a production order or project, with shortages and o
 
 # Pick Production Order or Project
 
-Uses the Structabl connector of this plugin (the Structabl Mac app must be running and signed in).
+Uses the Structabl connector (the Structabl Mac app must be running and signed in).
 
 Pick stock for (the LOT or project number the user names):
 

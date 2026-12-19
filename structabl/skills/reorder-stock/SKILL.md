@@ -5,7 +5,7 @@ description: "Find parts to reorder and prepare purchase orders per supplier. Us
 
 # Reorder Stock
 
-Uses the Structabl connector of this plugin (the Structabl Mac app must be running and signed in).
+Uses the Structabl connector (the Structabl Mac app must be running and signed in).
 
 Help the user reorder stock:
 

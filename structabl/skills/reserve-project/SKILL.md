@@ -5,7 +5,7 @@ description: "Reserve stock for a project's deliverables and pick it when the pr
 
 # Reserve Project Stock
 
-Uses the Structabl connector of this plugin (the Structabl Mac app must be running and signed in).
+Uses the Structabl connector (the Structabl Mac app must be running and signed in).
 
 Reserve stock for project (the project number the user names):
 

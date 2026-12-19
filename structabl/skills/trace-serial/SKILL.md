@@ -5,7 +5,7 @@ description: "Find where a serialized piece is now, where it came from and what 
 
 # Trace Serial
 
-Uses the Structabl connector of this plugin (the Structabl Mac app must be running and signed in).
+Uses the Structabl connector (the Structabl Mac app must be running and signed in).
 
 Trace serial (the registration (serial) number the user names):
 

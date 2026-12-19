@@ -5,7 +5,7 @@ description: "Book a delivered purchase order into stock after reviewing the pla
 
 # Receive Purchase Order
 
-Uses the Structabl connector of this plugin (the Structabl Mac app must be running and signed in).
+Uses the Structabl connector (the Structabl Mac app must be running and signed in).
 
 Receive purchase order (the PO number the user names):
 

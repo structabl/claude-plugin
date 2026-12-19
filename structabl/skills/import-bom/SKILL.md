@@ -5,7 +5,7 @@ description: "Turn a BOM file into a Structabl assembly, creating missing parts 
 
 # Import BOM
 
-Uses the Structabl connector of this plugin (the Structabl Mac app must be running and signed in).
+Uses the Structabl connector (the Structabl Mac app must be running and signed in).
 
 Import the BOM into Structabl as an assembly:
 

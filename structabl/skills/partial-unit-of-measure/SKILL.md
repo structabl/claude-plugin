@@ -5,7 +5,7 @@ description: "Explain Partial Unit of Measure and set up parts ordered in pieces
 
 # Partial Unit of Measure
 
-Uses the Structabl connector of this plugin (the Structabl Mac app must be running and signed in).
+Uses the Structabl connector (the Structabl Mac app must be running and signed in).
 
 Explain and set up Partial Unit of Measure for (the part name or number the user names):
 
