@@ -2,7 +2,7 @@
   "name": "structabl",
   "displayName": "Structabl",
   "version": "0.8.5",
-  "description": "Work with your Structabl parts, assemblies, inventory, purchasing, projects and production from Claude, with guided workflows for BOM import, reordering, receiving, picking and reservations. Requires the Structabl Mac app, signed in, with its Claude connector added.",
+  "description": "Work with your Structabl parts, assemblies, inventory, purchasing, projects and production from Claude, with guided workflows for BOM import, reordering, receiving, picking and reservations. Requires the Structabl Mac app and its Structabl connector.",
   "author": {
     "name": "Structabl",
     "url": "https://structabl.com"
