@@ -1,6 +1,6 @@
 ---
 name: receive-order
-description: "Book a delivered purchase order into stock after reviewing the plan. Use when a supplier delivery arrived or the user wants to receive or book in a purchase order."
+description: "Book a delivered Structabl purchase order into Structabl stock after reviewing the plan. Use when a supplier delivery for a Structabl purchase order arrived or the user wants to receive or book in a Structabl purchase order. Requires the Structabl connector."
 ---
 
 # Receive Purchase Order

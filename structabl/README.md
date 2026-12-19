@@ -26,7 +26,7 @@ In Claude (Cowork): Customize ▸ Plugins, find Structabl in the directory and s
 
 ## Support
 
-Questions or problems: contact Structabl through [structabl.com](https://structabl.com).
+Questions, problems or security concerns: contact Structabl through [structabl.com](https://structabl.com), or open an issue in this repository on GitHub.
 
 ## Requirements
 

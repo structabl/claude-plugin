@@ -1,6 +1,6 @@
 ---
 name: reorder-stock
-description: "Find parts to reorder and prepare purchase orders per supplier. Use when the user asks what to order, wants to reorder low stock or prepare purchase orders."
+description: "Find Structabl parts to reorder and prepare Structabl purchase orders per supplier. Use when the user asks what to order in Structabl, wants to reorder low Structabl stock or prepare Structabl purchase orders. Requires the Structabl connector."
 ---
 
 # Reorder Stock

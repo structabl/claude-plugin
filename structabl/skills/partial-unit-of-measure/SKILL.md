@@ -1,6 +1,6 @@
 ---
 name: partial-unit-of-measure
-description: "Explain Partial Unit of Measure and set up parts ordered in pieces but used by length, weight or volume. Use when the user asks what Partial Unit of Measure (Partial UoM) is, or creates or changes parts for material such as cable reels, hose rolls, steel bars or tubes, wooden planks or buckets, or a tool returns partial_unit_candidate."
+description: "Explain Structabl's Partial Unit of Measure and set up Structabl parts ordered in pieces but used by length, weight or volume. Use when the user asks what Partial Unit of Measure (Partial UoM) in Structabl is, or creates or changes Structabl parts for material such as cable reels, hose rolls, steel bars or tubes, wooden planks or buckets, or a tool returns partial_unit_candidate. Requires the Structabl connector."
 ---
 
 # Partial Unit of Measure

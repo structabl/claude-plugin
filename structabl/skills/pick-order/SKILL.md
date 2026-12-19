@@ -1,6 +1,6 @@
 ---
 name: pick-order
-description: "Pick stock for a production order or project, with shortages and order suggestions. Use when the user wants to pick, issue or collect stock for a production order (LOT) or project."
+description: "Pick Structabl stock for a Structabl production order or project, with shortages and order suggestions. Use when the user wants to pick, issue or collect stock for a Structabl production order (LOT) or project. Requires the Structabl connector."
 ---
 
 # Pick Production Order or Project

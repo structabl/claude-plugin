@@ -1,6 +1,6 @@
 ---
 name: reserve-project
-description: "Reserve stock for a project's deliverables and pick it when the project is ready. Use when the user wants to reserve or set aside stock for a project or its deliverables."
+description: "Reserve Structabl stock for a Structabl project's deliverables and pick it when the project is ready. Use when the user wants to reserve or set aside Structabl stock for a Structabl project or its deliverables. Requires the Structabl connector."
 ---
 
 # Reserve Project Stock

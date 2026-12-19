@@ -1,6 +1,6 @@
 ---
 name: import-bom
-description: "Turn a BOM file into a Structabl assembly, creating missing parts after you confirm. Use when the user attaches or pastes a BOM or parts list and wants it as an assembly in Structabl."
+description: "Turn a BOM file into a Structabl assembly, creating missing parts after you confirm. Use when the user attaches or pastes a BOM or parts list and wants it as an assembly in Structabl. Requires the Structabl connector."
 ---
 
 # Import BOM

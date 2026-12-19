@@ -1,6 +1,6 @@
 ---
 name: trace-serial
-description: "Find where a serialized piece is now, where it came from and what it contains. Use when the user asks where a serial or registration number went, what it was built into, or which delivery shipped it."
+description: "Find where a serialized piece in Structabl is now, where it came from and what it contains. Use when the user asks where a Structabl serial or registration number went, what it was built into, or which Structabl delivery shipped it. Requires the Structabl connector."
 ---
 
 # Trace Serial
