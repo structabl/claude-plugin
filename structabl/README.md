@@ -6,16 +6,15 @@ Workflow skills for Structabl ERP in Claude: importing a BOM as an assembly, reo
 
 Ask Claude in Cowork or Claude Code, for example "reorder what is low on stock" or "pick LOT-0012". The skills guide Claude step by step through the workflow and have it confirm every change with you first; inventory changes are shown as a plan you approve.
 
-The skills work with the Structabl connector of the Structabl Mac app. This plugin does not include or install that connector.
+The skills work with the Structabl connector of the Structabl Mac app. This plugin does not include that connector.
 
-## Install
+## Add the plugin
 
-- **Claude (Cowork):** Customize ▸ Plugins, find Structabl in the directory and select Add.
-- **Claude Code:** `/plugin install structabl --marketplace structabl/claude-plugin`
+In Claude (Cowork): Customize ▸ Plugins, find Structabl in the directory and select Add.
 
 ## Requirements
 
-- A Mac with [Structabl](https://structabl.com) installed and signed in, with an active subscription or trial.
+- The [Structabl](https://structabl.com) Mac app, signed in, with an active subscription or trial.
 - The Structabl connector.
 
 ## What the plugin contains
